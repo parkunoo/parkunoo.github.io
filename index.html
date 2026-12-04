@@ -1,1 +1,102 @@
-<h1>Hello, GitHub Pages!</h1>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나만의 기록 & 관심사 허브</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1 class="logo">MY HUB</h1>
+        <p class="subtitle">나만의 관심사 아카이브 &amp; 개인 메모장</p>
+      </div>
+      <nav class="nav-actions">
+        <a href="#archive" class="nav-link">아카이브</a>
+        <a href="#notes" class="nav-link">메모장</a>
+        <button id="themeToggle" type="button" class="btn btn-outline">다크 모드</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 소개 배너 -->
+    <section class="hero card">
+      <h2>안녕하세요, 나만의 웹페이지입니다</h2>
+      <p>
+        HTML5 시맨틱 구조, CSS3 변수·레이아웃, 그리고 JavaScript의 배열 필터링과
+        <code>localStorage</code> 저장 기능을 직접 구현한 개인 웹사이트 예시입니다.
+      </p>
+    </section>
+
+    <!-- 필터 & 검색 + 카드 목록 -->
+    <section id="archive" class="section">
+      <div class="section-head">
+        <h2>관심사 &amp; 기록 리스트</h2>
+        <div class="controls">
+          <div id="categoryButtons" class="category-group">
+            <button type="button" class="chip active" data-category="전체">전체</button>
+            <button type="button" class="chip" data-category="개발">개발</button>
+            <button type="button" class="chip" data-category="스포츠">스포츠</button>
+            <button type="button" class="chip" data-category="게임">게임</button>
+          </div>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="제목이나 키워드 검색..."
+            aria-label="기록 검색"
+          />
+        </div>
+      </div>
+
+      <div id="itemList" class="grid"></div>
+    </section>
+
+    <!-- localStorage 기반 메모장 -->
+    <section id="notes" class="section">
+      <div class="section-head">
+        <h2>나만의 빠른 메모 (새로고침 유지)</h2>
+        <button id="clearNotesBtn" type="button" class="btn btn-danger-outline">전체 삭제</button>
+      </div>
+
+      <form id="noteForm" class="note-form card">
+        <input
+          type="text"
+          id="noteInput"
+          class="note-input"
+          placeholder="남기고 싶은 메모나 할 일을 입력하세요..."
+          required
+        />
+        <button type="submit" class="btn btn-primary">추가</button>
+      </form>
+
+      <ul id="noteList" class="note-list"></ul>
+    </section>
+  </main>
+
+  <!-- 상세 보기 모달 -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal card">
+      <div class="modal-header">
+        <span id="modalCategory" class="badge"></span>
+        <button id="closeModalBtn" type="button" class="btn-close" aria-label="닫기">✕</button>
+      </div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalSummary" class="modal-summary"></p>
+      <p id="modalDetail" class="modal-detail"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Personal Web Project · HTML5 / CSS3 / JavaScript</p>
+      <p id="statusText">총 0개 항목 표시 중</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
