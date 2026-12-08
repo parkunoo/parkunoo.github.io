@@ -2,95 +2,161 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+  <!-- Ch.8 반응형: viewport meta 태그 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>내 음악 아카이브</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <title>B-SIDE 음악 아카이브</title>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Ch.2 외부 스타일시트는 link 태그 -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- 시맨틱 태그: header / nav / main / section / article / footer -->
-  <header class="site-header">
-    <a class="logo" href="#top">B-SIDE</a>
-    <nav>
-      <ul>
-        <li><a href="#archive">아카이브</a></li>
-        <li><a href="#games">게임</a></li>
-        <li><a href="#contact">문의</a></li>
-      </ul>
-    </nav>
-    <button id="themeBtn" type="button" aria-label="다크모드 전환">🌙</button>
+  <!-- Ch.4 시맨틱 태그: header / nav / aside / section / article / footer -->
+  <header>
+    <h1 class="logo">B-SIDE</h1>
+    <p id="greeting"></p>
+    <p id="clock"></p>
+    <button id="themeBtn" class="mini" type="button">🌙 다크모드</button>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-text">
-        <h1>내가 되감아 듣는<br>음악 기록</h1>
-        <p>좋아하는 앨범을 모으고, 쉬는 시간엔 게임도 한 판. 레코드를 눌러 보세요.</p>
-      </div>
-      <button id="record" class="record" type="button" aria-label="레코드 회전 시작/정지"></button>
-    </section>
+  <div id="wrap">
+    <aside id="menu">
+      <nav>
+        <ul>
+          <li><a href="#archive">앨범 아카이브</a></li>
+          <li><a href="#games">쉬어가는 게임</a></li>
+          <li><a href="#contact">한마디 남기기</a></li>
+        </ul>
+      </nav>
 
-    <section id="archive">
-      <h2>앨범 아카이브</h2>
-      <div class="toolbar">
-        <input id="search" type="search" placeholder="제목 또는 아티스트 검색">
-        <div id="filters" class="filters">
-          <button type="button" class="chip active" data-genre="all">전체</button>
-          <button type="button" class="chip" data-genre="인디">인디</button>
-          <button type="button" class="chip" data-genre="힙합">힙합</button>
-          <button type="button" class="chip" data-genre="재즈">재즈</button>
+      <section id="player">
+        <h2>미니 플레이어</h2>
+        <p>지금 듣는 앨범</p>
+        <p id="nowTitle">앨범 제목을 눌러 선택</p>
+        <div id="track"><div id="bar"></div></div>
+        <p id="nowText">대기 중</p>
+        <button id="playBtn" class="btn" type="button">재생</button>
+        <button id="stopBtn" class="btn ghost" type="button">정지</button>
+      </section>
+    </aside>
+
+    <main id="content">
+      <section id="hero">
+        <h2>내가 되감아 듣는<br>음악 기록</h2>
+        <p>좋아하는 앨범을 모으고, 쉬는 시간엔 게임도 한 판.</p>
+      </section>
+
+      <section id="archive">
+        <h2>앨범 아카이브</h2>
+
+        <div class="toolbar">
+          <button type="button" class="chip active" onclick="setGenre('전체', this)">전체</button>
+          <button type="button" class="chip" onclick="setGenre('인디', this)">인디</button>
+          <button type="button" class="chip" onclick="setGenre('힙합', this)">힙합</button>
+          <button type="button" class="chip" onclick="setGenre('재즈', this)">재즈</button>
+          <button type="button" class="chip" onclick="setGenre('락', this)">락</button>
+          <select id="sort">
+            <option value="rating">별점 높은 순</option>
+            <option value="year">최신 발매 순</option>
+            <option value="title">제목 순</option>
+          </select>
+          <button id="favBtn" class="chip" type="button">♥ 즐겨찾기만</button>
         </div>
-        <label class="fav-only"><input id="favOnly" type="checkbox"> 즐겨찾기만</label>
-        <select id="sort">
-          <option value="rating">별점 높은 순</option>
-          <option value="year">최신 발매 순</option>
-          <option value="title">제목 순</option>
-        </select>
-      </div>
-      <p id="count" class="count"></p>
-      <div id="albumList" class="album-list"></div>
-    </section>
 
-    <section id="games">
-      <h2>쉬어가는 게임</h2>
-      <div class="game-grid">
+        <button id="addToggle" class="btn" type="button">+ 앨범 추가</button>
+
+        <div id="addBox">
+          <form id="albumForm">
+            <fieldset>
+              <legend id="formTitle">새 앨범</legend>
+              <table>
+                <tr>
+                  <td><label for="aTitle">앨범명</label></td>
+                  <td><input id="aTitle" type="text"></td>
+                </tr>
+                <tr>
+                  <td><label for="aArtist">아티스트</label></td>
+                  <td><input id="aArtist" type="text"></td>
+                </tr>
+                <tr>
+                  <td><label for="aGenre">장르</label></td>
+                  <td>
+                    <select id="aGenre">
+                      <option>인디</option>
+                      <option>힙합</option>
+                      <option>재즈</option>
+                      <option>락</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td><label for="aYear">발매 연도</label></td>
+                  <td><input id="aYear" type="number"></td>
+                </tr>
+                <tr>
+                  <td><label for="aRating">별점</label></td>
+                  <td>
+                    <select id="aRating">
+                      <option value="5">★★★★★</option>
+                      <option value="4">★★★★☆</option>
+                      <option value="3">★★★☆☆</option>
+                      <option value="2">★★☆☆☆</option>
+                      <option value="1">★☆☆☆☆</option>
+                    </select>
+                  </td>
+                </tr>
+              </table>
+              <p id="albumMsg"></p>
+              <input id="albumSubmit" type="submit" value="추가하기">
+              <input id="albumCancel" type="button" value="취소">
+            </fieldset>
+          </form>
+        </div>
+
+        <p id="count"></p>
+        <div id="albumList"></div>
+      </section>
+
+      <section id="games">
+        <h2>쉬어가는 게임</h2>
+
         <article class="game">
           <h3>숫자 맞히기 (1~50)</h3>
           <p id="guessMsg">숫자를 입력하고 확인을 누르세요.</p>
-          <input id="guessInput" type="number" min="1" max="50">
-          <button id="guessBtn" type="button">확인</button>
-          <button id="guessReset" type="button" class="ghost">다시 시작</button>
-          <p class="best">최소 시도: <span id="guessBest">-</span></p>
+          <input id="guessInput" type="number">
+          <button id="guessBtn" class="btn" type="button">확인</button>
+          <button id="guessReset" class="btn ghost" type="button">다시 시작</button>
+          <p>최소 시도 횟수: <span id="guessBest">-</span></p>
         </article>
-        <article class="game">
-          <h3>카드 짝 맞추기</h3>
-          <p>이동 횟수 <span id="moves">0</span> · 최소 <span id="memBest">-</span></p>
-          <div id="board" class="board"></div>
-          <button id="memReset" type="button" class="ghost">다시 섞기</button>
-        </article>
-      </div>
-    </section>
 
-    <section id="contact">
-      <h2>한마디 남기기</h2>
-      <form id="form" novalidate>
-        <label for="name">이름</label>
-        <input id="name" type="text" name="name">
-        <label for="mail">이메일</label>
-        <input id="mail" type="email" name="mail">
-        <label for="msg">내용</label>
-        <textarea id="msg" name="msg" rows="4"></textarea>
-        <p id="formMsg" role="alert"></p>
-        <button type="submit">보내기</button>
-      </form>
-    </section>
-  </main>
+        <article class="game">
+          <h3>가위바위보</h3>
+          <p id="rpsMsg">버튼을 눌러 컴퓨터와 대결하세요.</p>
+          <button class="btn" type="button" onclick="playRps('가위')">가위</button>
+          <button class="btn" type="button" onclick="playRps('바위')">바위</button>
+          <button class="btn" type="button" onclick="playRps('보')">보</button>
+          <p>승 <span id="winCnt">0</span> / 무 <span id="drawCnt">0</span> / 패 <span id="loseCnt">0</span></p>
+        </article>
+      </section>
+
+      <section id="contact">
+        <h2>한마디 남기기</h2>
+        <form id="contactForm">
+          <p><label for="name">이름</label><br><input id="name" type="text"></p>
+          <p><label for="mail">이메일</label><br><input id="mail" type="email"></p>
+          <p><label for="msg">내용</label><br><textarea id="msg" cols="40" rows="4"></textarea></p>
+          <p id="formMsg"></p>
+          <input type="submit" value="보내기">
+        </form>
+      </section>
+    </main>
+  </div>
 
   <footer>
-    <span>© 2026 내 이름 · HTML5 / CSS3 / JavaScript</span>
+    <span>© 2026 내 이름 / HTML5 + CSS3 + JavaScript + jQuery</span>
   </footer>
 
+  <!-- Ch.11 jQuery는 CDN으로 불러온 뒤, 내 스크립트를 불러온다 (순서 중요) -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
