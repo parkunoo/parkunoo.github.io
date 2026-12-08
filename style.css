@@ -28,8 +28,8 @@ header {
 }
 body.dark header { border-bottom-color: #eef1f7; }
 .logo { font-size: 2em; line-height: 70px; color: #e63e6d; float: left; }
-#greeting { position: absolute; left: 160px; top: 8px; font-size: 0.9em; }
-#clock { position: absolute; left: 160px; top: 32px; font-size: 0.9em; }
+#greeting { position: absolute; left: 290px; top: 8px; font-size: 0.9em; }
+#clock { position: absolute; left: 290px; top: 32px; font-size: 0.9em; }
 #themeBtn { position: absolute; right: 0; top: 18px; }
 
 /* ===== 레이아웃: 메뉴는 왼쪽, 본문은 오른쪽 (Ch.8 반응형 패턴 ①) ===== */
@@ -49,14 +49,6 @@ nav li:hover > a { color: #ffffff; }
 body.dark nav li { border-color: #eef1f7; }
 body.dark nav li:nth-child(2n) { background-color: #1d2040; }
 body.dark nav li:nth-child(2n+1) { background-color: #272b55; }
-
-/* ===== 미니 플레이어 (jQuery animate 대상) ===== */
-#player { background-color: #ffffff; border: 1px solid #d5dbe8; border-radius: 10px; padding: 15px; margin-top: 20px; }
-body.dark #player { background-color: #1d2040; border-color: #34385e; }
-#player h2 { font-size: 1.2em; margin: 0 0 10px 0; }
-#nowTitle { font-weight: bold; }
-#track { width: 100%; height: 10px; background-color: #d5dbe8; border-radius: 5px; overflow: hidden; margin: 10px 0; }
-#bar { width: 0; height: 10px; background-color: #e63e6d; }
 
 /* ===== 히어로: linear-gradient + 그림자 ===== */
 #hero {
@@ -103,7 +95,7 @@ body.dark .chip { background-color: #1d2040; color: #eef1f7; border-color: #eef1
 body.dark .chip.active { background-color: #e63e6d; border-color: #e63e6d; }
 
 /* ===== 입력 양식: 속성 선택자 + 상태 선택자 ===== */
-input[type="text"], input[type="number"], input[type="email"], select, textarea {
+input[type="text"], input[type="number"], select, textarea {
   padding: 6px 8px;
   border: 1px solid #8d96ad;
   border-radius: 6px;
@@ -118,7 +110,7 @@ input[type="button"] { background-color: #8d96ad; }
 fieldset { padding: 15px; border-radius: 10px; border: 1px solid #8d96ad; }
 td { padding: 4px 10px 4px 0; }
 #addBox { display: none; margin: 10px 0; }            /* Ch.6 display: none → jQuery fadeToggle 로 보이기 */
-#albumMsg, #formMsg, #guessMsg, #rpsMsg { min-height: 24px; margin: 8px 0; }
+#albumMsg, #todoMsg, #guessMsg, #rpsMsg { min-height: 24px; margin: 8px 0; }
 .error { color: #e63e6d; }
 .ok { color: #2a9d8f; }
 #count { margin: 10px 0; color: #5b6784; clear: both; }
@@ -148,7 +140,13 @@ body.dark .album { background-color: #1d2040; border-color: #34385e; }
 /* ===== 게임 / 폼 ===== */
 .game { border: 1px solid #d5dbe8; border-radius: 10px; background-color: #ffffff; padding: 15px; margin-bottom: 15px; }
 body.dark .game { background-color: #1d2040; border-color: #34385e; }
-#contactForm p { margin-bottom: 10px; }
+#todoForm p { margin-bottom: 10px; }
+#todoCount { margin-bottom: 10px; color: #5b6784; }
+.todo { border: 1px solid #d5dbe8; border-left: 6px solid #e63e6d; border-radius: 10px; background-color: #ffffff; padding: 12px 15px; margin-bottom: 10px; }
+body.dark .todo { background-color: #1d2040; border-color: #34385e; border-left-color: #e63e6d; }
+.todo h3 { font-family: 'Noto Sans KR', sans-serif; font-weight: bold; }
+.todo p { color: #5b6784; }
+.todo button { background: none; border: 0; text-decoration: underline; font-size: 0.85em; color: #5b6784; }
 footer { clear: both; text-align: center; margin-top: 40px; padding: 20px 0; border-top: 1px solid #d5dbe8; color: #5b6784; }
 
 /* ===== Ch.8 반응형: 스마트폰 크기에서는 float 해제 ===== */

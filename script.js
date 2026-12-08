@@ -82,7 +82,7 @@ function renderAlbums() {
     }
     output += '<article class="album">';
     output += '<div class="cover" style="background-color:' + a.color + '"></div>';
-    output += '<h3 onclick="selectAlbum(' + a.id + ')">' + esc(a.title) + '</h3>';
+    output += '<h3>' + esc(a.title) + '</h3>';
     output += '<p class="meta">' + esc(a.artist) + ' / ' + a.year + ' / ' + a.genre + '</p>';
     output += '<p class="stars">' + stars(a.rating) + '</p>';
     output += '<p class="actions">';
@@ -138,14 +138,6 @@ function startEdit(id) {
   $('#albumSubmit').val('수정 저장');
   $('#addBox').fadeIn('slow');
   location.href = '#archive';
-}
-
-function selectAlbum(id) {
-  for (let i = 0; i < albums.length; i++) {
-    if (albums[i].id == id) {
-      $('#nowTitle').text(albums[i].title);
-    }
-  }
 }
 
 // 장르 칩 클릭: 장르를 바꾸고 칩 색(active 클래스)도 바꾼다
@@ -277,18 +269,6 @@ $(document).ready(function () {
     }
   });
 
-  // --- 6-8. 미니 플레이어 (Ch.11 animate / stop) ---
-  $('#playBtn').click(function () {
-    $('#bar').stop().css('width', 0).animate({ width: '100%' }, 8000, function () {
-      $('#nowText').text('재생 끝');         // 애니메이션이 끝나면 실행되는 콜백 함수
-    });
-    $('#nowText').text('재생 중...');
-  });
-  $('#stopBtn').click(function () {
-    $('#bar').stop();
-    $('#nowText').text('정지');
-  });
-
   // --- 6-9. 게임 1: 숫자 맞히기 ---
   // 난수 대신 현재 시각(밀리초)을 50으로 나눈 나머지를 사용: 0~49 → +1 하면 1~50
   let answer = new Date().getTime() % 50 + 1;
@@ -321,28 +301,37 @@ $(document).ready(function () {
     $('#guessMsg').text('새 게임! 1~50 사이 숫자를 맞혀 보세요.');
   };
 
-  // --- 6-10. 문의 폼 (Ch.11 submit 유효성 검사) ---
-  $('#contactForm').submit(function (event) {
+  // --- 6-10. 할 일 적기 (Ch.11 submit + preventDefault 로 유효성 검사) ---
+  $('#todoForm').submit(function (event) {
     event.preventDefault();
-    let name = $('#name').val();
-    let mail = $('#mail').val();
-    let msg = $('#msg').val();
-    if (name == '') {
-      $('#formMsg').attr('class', 'error').text('이름을 입력해 주세요.');
-    } else if (mail == '') {
-      $('#formMsg').attr('class', 'error').text('이메일을 입력해 주세요. 예: name@mail.com');
-    } else if (msg.length < 5) {
-      $('#formMsg').attr('class', 'error').text('내용을 5자 이상 입력해 주세요.');
+    let title = $('#todoTitle').val();
+    let memo = $('#todoMemo').val();
+    if (title == '') {
+      $('#todoMsg').attr('class', 'error').text('제목을 입력해 주세요.');
     } else {
-      $('#formMsg').attr('class', 'ok').text(name + '님, 메시지가 접수됐어요.');
-      $('#name').val('');
-      $('#mail').val('');
-      $('#msg').val('');
+      // 배열의 맨 뒤 칸에 새 객체를 넣는다 (시각은 Date 객체로 기록)
+      let now = new Date();
+      let min = now.getMinutes();
+      if (min < 10) {
+        min = '0' + min;                // 5분 → 05분 처럼 두 자리로 맞춘다
+      }
+      todos[todos.length] = {
+        id: nextTodoId,
+        title: title,
+        memo: memo,
+        time: (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + now.getHours() + ':' + min
+      };
+      nextTodoId++;
+      $('#todoTitle').val('');
+      $('#todoMemo').val('');
+      $('#todoMsg').attr('class', 'ok').text('할 일을 추가했어요. 아래 "할 일 보기"에서 확인하세요.');
+      renderTodos();
     }
   });
 
   // --- 6-11. 첫 화면 그리기 ---
   renderAlbums();
+  renderTodos();
 });
 
 // ---------- 7. 게임 2: 가위바위보 (인라인 이벤트에서 호출하므로 ready 밖에 선언) ----------
@@ -368,4 +357,39 @@ function playRps(me) {
   $('#winCnt').text(winCnt);
   $('#drawCnt').text(drawCnt);
   $('#loseCnt').text(loseCnt);
+}
+
+// ---------- 8. 할 일 목록 (적은 내용을 "할 일 보기"에 그리기) ----------
+let todos = [];
+let nextTodoId = 1;
+
+function renderTodos() {
+  let output = '';
+  // 최근에 적은 것이 위로 오도록 뒤에서부터 반복
+  for (let i = todos.length - 1; i >= 0; i--) {
+    let t = todos[i];
+    output += '<article class="todo">';
+    output += '<h3>' + esc(t.title) + '</h3>';
+    if (t.memo != '') {
+      output += '<p>' + esc(t.memo) + '</p>';
+    }
+    output += '<p>' + t.time + ' <button onclick="deleteTodo(' + t.id + ')">삭제</button></p>';
+    output += '</article>';
+  }
+  if (output == '') {
+    output = '<p>아직 적은 할 일이 없어요. 위에서 할 일을 적어 보세요.</p>';
+  }
+  document.getElementById('todoList').innerHTML = output;
+  document.getElementById('todoCount').textContent = '할 일 ' + todos.length + '개';
+}
+
+function deleteTodo(id) {
+  let rest = [];
+  for (let i = 0; i < todos.length; i++) {
+    if (todos[i].id != id) {
+      rest[rest.length] = todos[i];
+    }
+  }
+  todos = rest;
+  renderTodos();
 }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <!-- Ch.8 반응형: viewport meta 태그 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>B-SIDE 음악 아카이브</title>
+  <title>박건우 웹페이지</title>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
   <!-- Ch.2 외부 스타일시트는 link 태그 -->
   <link rel="stylesheet" href="style.css">
@@ -12,7 +12,7 @@
 <body>
   <!-- Ch.4 시맨틱 태그: header / nav / aside / section / article / footer -->
   <header>
-    <h1 class="logo">B-SIDE</h1>
+    <h1 class="logo">박건우 웹페이지</h1>
     <p id="greeting"></p>
     <p id="clock"></p>
     <button id="themeBtn" class="mini" type="button">🌙 다크모드</button>
@@ -24,25 +24,17 @@
         <ul>
           <li><a href="#archive">앨범 아카이브</a></li>
           <li><a href="#games">쉬어가는 게임</a></li>
-          <li><a href="#contact">한마디 남기기</a></li>
+          <li><a href="#todoWrite">할 일 적기</a></li>
+          <li><a href="#todoView">할 일 보기</a></li>
         </ul>
       </nav>
 
-      <section id="player">
-        <h2>미니 플레이어</h2>
-        <p>지금 듣는 앨범</p>
-        <p id="nowTitle">앨범 제목을 눌러 선택</p>
-        <div id="track"><div id="bar"></div></div>
-        <p id="nowText">대기 중</p>
-        <button id="playBtn" class="btn" type="button">재생</button>
-        <button id="stopBtn" class="btn ghost" type="button">정지</button>
-      </section>
     </aside>
 
     <main id="content">
       <section id="hero">
-        <h2>내가 되감아 듣는<br>음악 기록</h2>
-        <p>좋아하는 앨범을 모으고, 쉬는 시간엔 게임도 한 판.</p>
+        <h2>어떤 음악을<br>들을까</h2>
+        <p>좋아하는 앨범을 모으고, 게임하고 할 일 보기</p>
       </section>
 
       <section id="archive">
@@ -138,21 +130,26 @@
         </article>
       </section>
 
-      <section id="contact">
-        <h2>한마디 남기기</h2>
-        <form id="contactForm">
-          <p><label for="name">이름</label><br><input id="name" type="text"></p>
-          <p><label for="mail">이메일</label><br><input id="mail" type="email"></p>
-          <p><label for="msg">내용</label><br><textarea id="msg" cols="40" rows="4"></textarea></p>
-          <p id="formMsg"></p>
+      <section id="todoWrite">
+        <h2>할 일 적기</h2>
+        <form id="todoForm">
+          <p><label for="todoTitle">제목</label><br><input id="todoTitle" type="text"></p>
+          <p><label for="todoMemo">내용</label><br><textarea id="todoMemo" cols="40" rows="4"></textarea></p>
+          <p id="todoMsg"></p>
           <input type="submit" value="보내기">
         </form>
+      </section>
+
+      <section id="todoView">
+        <h2>할 일 보기</h2>
+        <p id="todoCount"></p>
+        <div id="todoList"></div>
       </section>
     </main>
   </div>
 
   <footer>
-    <span>© 2026 내 이름 / HTML5 + CSS3 + JavaScript + jQuery</span>
+    <span>© 2026 박건우 / HTML5 + CSS3 + JavaScript + jQuery</span>
   </footer>
 
   <!-- Ch.11 jQuery는 CDN으로 불러온 뒤, 내 스크립트를 불러온다 (순서 중요) -->
