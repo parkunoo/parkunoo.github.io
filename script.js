@@ -14,6 +14,8 @@ let nextId = 4;            // 새 앨범에 붙일 번호
 let currentGenre = '전체';  // 선택된 장르 필터
 let currentSort = 'rating'; // 선택된 정렬 기준
 let favOnly = false;        // 즐겨찾기만 보기
+let todos = [];             // 할 일 목록 (객체 배열)
+let nextTodoId = 1;         // 새 할 일에 붙일 번호
 let editId = 0;             // 0이면 추가 모드, 0이 아니면 그 id 앨범을 수정 중
 
 // ---------- 2. 도구 함수 ----------
@@ -360,9 +362,6 @@ function playRps(me) {
 }
 
 // ---------- 8. 할 일 목록 (적은 내용을 "할 일 보기"에 그리기) ----------
-let todos = [];
-let nextTodoId = 1;
-
 function renderTodos() {
   let output = '';
   // 최근에 적은 것이 위로 오도록 뒤에서부터 반복
