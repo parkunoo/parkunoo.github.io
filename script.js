@@ -1,8 +1,4 @@
-/* =====================================================
-   script.js  (Ch.9 JS 기본 문법 + Ch.10 DOM + Ch.11 jQuery)
-   ===================================================== */
-
-// ---------- 1. 데이터 (Ch.9 배열 + 객체) ----------
+// 데이터
 // ★ 본인이 좋아하는 앨범으로 바꾸세요
 let albums = [
   { id: 1, title: '앨범 이름 1', artist: '아티스트 A', genre: '인디', year: 2021, rating: 5, color: '#e63e6d', fav: false },
@@ -18,7 +14,7 @@ let todos = [];             // 할 일 목록 (객체 배열)
 let nextTodoId = 1;         // 새 할 일에 붙일 번호
 let editId = 0;             // 0이면 추가 모드, 0이 아니면 그 id 앨범을 수정 중
 
-// ---------- 2. 도구 함수 ----------
+// 도구 함수
 // 사용자가 입력한 글자에 < > 같은 기호가 있어도 태그로 실행되지 않게 바꾼다 (replace + 정규 표현식)
 function esc(text) {
   return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -48,7 +44,7 @@ function needSwap(a, b) {
   }
 }
 
-// ---------- 3. 앨범 목록 그리기 (Ch.10 innerHTML) ----------
+// 앨범 목록 그리기
 function renderAlbums() {
   // (1) 조건에 맞는 앨범만 골라 새 배열 shown 에 담는다
   let shown = [];
@@ -63,7 +59,7 @@ function renderAlbums() {
     shown[shown.length] = a;
   }
 
-  // (2) 버블 정렬: 이웃한 두 개를 비교해 순서가 틀리면 자리를 바꾼다
+  // 버블 정렬: 이웃한 두 개를 비교해 순서가 틀리면 자리를 바꾼다
   for (let i = 0; i < shown.length - 1; i++) {
     for (let j = 0; j < shown.length - 1 - i; j++) {
       if (needSwap(shown[j], shown[j + 1])) {
@@ -74,7 +70,7 @@ function renderAlbums() {
     }
   }
 
-  // (3) 카드 HTML 을 문자열로 이어 붙인 뒤 한 번에 넣는다
+  // 카드 HTML 을 문자열로 이어 붙인 뒤 한 번에 넣는다
   let output = '';
   for (let i = 0; i < shown.length; i++) {
     let a = shown[i];
@@ -101,7 +97,7 @@ function renderAlbums() {
   document.getElementById('count').textContent = shown.length + '개의 앨범';
 }
 
-// ---------- 4. 카드 안 버튼 기능 (인라인 이벤트에서 호출) ----------
+// 카드 안 버튼
 function toggleFav(id) {
   for (let i = 0; i < albums.length; i++) {
     if (albums[i].id == id) {
@@ -142,7 +138,7 @@ function startEdit(id) {
   location.href = '#archive';
 }
 
-// 장르 칩 클릭: 장르를 바꾸고 칩 색(active 클래스)도 바꾼다
+// 장르 클릭
 function setGenre(genre, button) {
   currentGenre = genre;
   $('.chip').removeClass('active');
@@ -153,7 +149,7 @@ function setGenre(genre, button) {
   renderAlbums();
 }
 
-// ---------- 5. 폼 초기화 ----------
+// 폼 초기화
 function resetAlbumForm() {
   $('#aTitle').val('');
   $('#aArtist').val('');
@@ -165,18 +161,17 @@ function resetAlbumForm() {
   $('#albumSubmit').val('추가하기');
 }
 
-// ---------- 6. 페이지가 준비되면 이벤트를 연결 (Ch.11 $(document).ready) ----------
 $(document).ready(function () {
 
 
 
-  // --- 6-2. 시계 (Ch.10 setInterval) ---
+  // 시계
   setInterval(function () {
     let now = new Date();
     $('#clock').text('지금 ' + now.getHours() + '시 ' + now.getMinutes() + '분 ' + now.getSeconds() + '초');
   }, 1000);
 
-  // --- 6-3. 다크모드 (Ch.11 addClass / removeClass) ---
+  // 다크모드
   let isDark = false;
   $('#themeBtn').click(function () {
     if (isDark) {
@@ -190,13 +185,13 @@ $(document).ready(function () {
     }
   });
 
-  // --- 6-4. 정렬 select (Ch.10 고전 이벤트 모델 + this) ---
+  // 정렬
   document.getElementById('sort').onchange = function () {
     currentSort = this.value;
     renderAlbums();
   };
 
-  // --- 6-5. 즐겨찾기만 보기 ---
+  // 즐겨찾기만 보기
   $('#favBtn').click(function () {
     if (favOnly) {
       favOnly = false;
@@ -208,7 +203,7 @@ $(document).ready(function () {
     renderAlbums();
   });
 
-  // --- 6-6. 앨범 추가 폼 열고 닫기 (Ch.11 fadeToggle) ---
+  // 앨범 추가 폼 여닫기
   $('#addToggle').click(function () {
     resetAlbumForm();
     $('#albumMsg').text('');
@@ -219,7 +214,7 @@ $(document).ready(function () {
     $('#addBox').fadeOut('slow');
   });
 
-  // --- 6-7. 앨범 추가 / 수정 (Ch.11 submit + preventDefault 로 유효성 검사) ---
+  // 앨범 추가 / 수정
   $('#albumForm').submit(function (event) {
     event.preventDefault();                       // 페이지가 새로고침되지 않게 기본 이벤트 제거
     let title = $('#aTitle').val();
@@ -259,7 +254,7 @@ $(document).ready(function () {
     }
   });
 
-  // --- 6-9. 게임 1: 숫자 맞히기 ---
+  // 게임 1 숫자 맞추기
   // 난수 대신 현재 시각(밀리초)을 50으로 나눈 나머지를 사용: 0~49 → +1 하면 1~50
   let answer = new Date().getTime() % 50 + 1;
   let tries = 0;
@@ -291,7 +286,7 @@ $(document).ready(function () {
     $('#guessMsg').text('새 게임! 1~50 사이 숫자를 맞혀 보세요.');
   };
 
-  // --- 6-10. 할 일 적기 (Ch.11 submit + preventDefault 로 유효성 검사) ---
+  // 할 일 적기
   $('#todoForm').submit(function (event) {
     event.preventDefault();
     let title = $('#todoTitle').val();
@@ -319,12 +314,12 @@ $(document).ready(function () {
     }
   });
 
-  // --- 6-11. 첫 화면 그리기 ---
+  // 첫 화면 그리기
   renderAlbums();
   renderTodos();
 });
 
-// ---------- 7. 게임 2: 가위바위보 (인라인 이벤트에서 호출하므로 ready 밖에 선언) ----------
+// 게임 2 가위바위보
 let winCnt = 0;
 let drawCnt = 0;
 let loseCnt = 0;
@@ -349,7 +344,7 @@ function playRps(me) {
   $('#loseCnt').text(loseCnt);
 }
 
-// ---------- 8. 할 일 목록 (적은 내용을 "할 일 보기"에 그리기) ----------
+// 할 일 목록
 function renderTodos() {
   let output = '';
   // 최근에 적은 것이 위로 오도록 뒤에서부터 반복

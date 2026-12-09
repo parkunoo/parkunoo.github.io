@@ -1,7 +1,6 @@
-/* ===== Ch.5 기본 선택자: 전체 선택자로 기본 여백 제거 ===== */
+/* 기본 선택자: 전체 선택자로 기본 여백 제거 */
 * { margin: 0; padding: 0; }
 
-/* ===== Ch.8 반응형: 데스크톱 기준 960px 레이아웃 ===== */
 body {
   width: 960px;
   margin: 0 auto;
@@ -20,7 +19,7 @@ body.dark a { color: #eef1f7; }
 a:hover { color: #e63e6d; }
 li { list-style: none; }
 
-/* ===== Ch.6 박스 / 글자 속성: 헤더 ===== */
+/* Ch.6 박스 / 글자 속성: 헤더 */
 header {
   height: 70px;
   border-bottom: 2px solid #14213d;
@@ -32,7 +31,7 @@ body.dark header { border-bottom-color: #eef1f7; }
 #clock { position: absolute; left: 290px; top: 32px; font-size: 0.9em; }
 #themeBtn { position: absolute; right: 0; top: 18px; }
 
-/* ===== 레이아웃: 메뉴는 왼쪽, 본문은 오른쪽 (Ch.8 반응형 패턴 ①) ===== */
+/* 레이아웃 */
 #wrap { overflow: hidden; }
 #menu { width: 220px; float: left; margin-top: 20px; }
 #content { width: 720px; float: right; }
@@ -50,7 +49,7 @@ body.dark nav li { border-color: #eef1f7; }
 body.dark nav li:nth-child(2n) { background-color: #1d2040; }
 body.dark nav li:nth-child(2n+1) { background-color: #272b55; }
 
-/* ===== 히어로: linear-gradient + 그림자 ===== */
+/* 히어로: linear-gradient + 그림자 */
 #hero {
   margin-top: 20px;
   padding: 50px 30px;
@@ -62,7 +61,7 @@ body.dark nav li:nth-child(2n+1) { background-color: #272b55; }
 }
 #hero h2 { margin: 0 0 10px 0; font-size: 2.6em; line-height: 1.2; text-shadow: 3px 3px 5px #14213d; }
 
-/* ===== 버튼 / 칩 ===== */
+/* 버튼 / 칩 */
 .btn, .mini {
   display: inline-block;
   padding: 0 15px;
@@ -94,7 +93,7 @@ body.dark nav li:nth-child(2n+1) { background-color: #272b55; }
 body.dark .chip { background-color: #1d2040; color: #eef1f7; border-color: #eef1f7; }
 body.dark .chip.active { background-color: #e63e6d; border-color: #e63e6d; }
 
-/* ===== 입력 양식: 속성 선택자 + 상태 선택자 ===== */
+/* 입력 양식: 속성 선택자 + 상태 선택자 */
 input[type="text"], input[type="number"], select, textarea {
   padding: 6px 8px;
   border: 1px solid #8d96ad;
@@ -115,7 +114,7 @@ td { padding: 4px 10px 4px 0; }
 .ok { color: #2a9d8f; }
 #count { margin: 10px 0; color: #5b6784; clear: both; }
 
-/* ===== 앨범 카드: 박스 크기 공식 ===== */
+/* 앨범 카드: 박스 크기 공식 */
 /* 전체 너비 = width + 2×(margin + border + padding) = 200 + 2×(5+1+10) = 232px → 3개 = 696px (본문 720px 안에 들어감) */
 #albumList { overflow: hidden; }
 .album {
@@ -137,7 +136,7 @@ body.dark .album { background-color: #1d2040; border-color: #34385e; }
 .actions button { background: none; border: 0; text-decoration: underline; font-size: 0.85em; color: #5b6784; }
 .actions button:first-child { font-size: 1.2em; text-decoration: none; color: #e63e6d; }
 
-/* ===== 게임 / 폼 ===== */
+/* 게임 / 폼 */
 .game { border: 1px solid #d5dbe8; border-radius: 10px; background-color: #ffffff; padding: 15px; margin-bottom: 15px; }
 body.dark .game { background-color: #1d2040; border-color: #34385e; }
 #todoForm p { margin-bottom: 10px; }
@@ -148,15 +147,3 @@ body.dark .todo { background-color: #1d2040; border-color: #34385e; border-left-
 .todo p { color: #5b6784; }
 .todo button { background: none; border: 0; text-decoration: underline; font-size: 0.85em; color: #5b6784; }
 footer { clear: both; text-align: center; margin-top: 40px; padding: 20px 0; border-top: 1px solid #d5dbe8; color: #5b6784; }
-
-/* ===== Ch.8 반응형: 스마트폰 크기에서는 float 해제 ===== */
-@media screen and (max-width: 767px) {
-  body { width: auto; padding: 0 12px; }
-  #menu { width: auto; float: none; }
-  #content { width: auto; float: none; }
-  .album { width: auto; float: none; }
-  #greeting, #clock { position: static; clear: both; }
-  #themeBtn { position: static; }
-  header { height: auto; }
-  #hero h2 { font-size: 1.8em; }
-}
