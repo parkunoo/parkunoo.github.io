@@ -168,19 +168,7 @@ function resetAlbumForm() {
 // ---------- 6. 페이지가 준비되면 이벤트를 연결 (Ch.11 $(document).ready) ----------
 $(document).ready(function () {
 
-  // --- 6-1. 인사말 (Ch.9 if else if + Date) ---
-  let hours = new Date().getHours();
-  let greeting;
-  if (hours < 6) {
-    greeting = '늦은 밤이에요. 잔잔한 음악 어때요?';
-  } else if (hours < 12) {
-    greeting = '좋은 아침이에요. 오늘의 첫 곡은?';
-  } else if (hours < 18) {
-    greeting = '나른한 오후, 신나는 앨범이 필요해요.';
-  } else {
-    greeting = '저녁이에요. 하루를 마무리할 앨범을 골라 보세요.';
-  }
-  $('#greeting').text(greeting);
+
 
   // --- 6-2. 시계 (Ch.10 setInterval) ---
   setInterval(function () {
@@ -193,11 +181,11 @@ $(document).ready(function () {
   $('#themeBtn').click(function () {
     if (isDark) {
       $('body').removeClass('dark');
-      $(this).text('🌙 다크모드');
+      $(this).text('다크모드');
       isDark = false;
     } else {
       $('body').addClass('dark');
-      $(this).text('☀️ 라이트모드');
+      $(this).text('라이트모드');
       isDark = true;
     }
   });
